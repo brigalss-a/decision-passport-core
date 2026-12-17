@@ -5,6 +5,9 @@ function serializeNumber(value: number): string {
     throw new CanonicalSerializationError(`Non-finite number: ${value}`);
   }
   if (Object.is(value, -0)) return "0";
+  if (Number.isInteger(value) && !Number.isSafeInteger(value)) {
+    throw new CanonicalSerializationError(`Unsafe integer: ${value}`);
+  }
   if (Number.isInteger(value)) return String(value);
   return JSON.stringify(value);
 }
@@ -16,7 +19,7 @@ function serializeValue(value: unknown): string {
   if (typeof value === "number") return serializeNumber(value);
 
   if (Array.isArray(value)) {
-    return `[${value.map(serializeValue).join(",")}]`;
+    return `[${Array.from(value, serializeValue).join(",")}]`;
   }
 
   if (typeof value === "object") {

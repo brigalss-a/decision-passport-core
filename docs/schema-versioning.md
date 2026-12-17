@@ -105,10 +105,11 @@ All hashes are computed using SHA-256 over canonical JSON.
 
 Canonical serialisation rules:
 
-- Object keys are sorted lexicographically
+- Object keys are sorted by UTF-16 code-unit order, matching JavaScript string sorting
 - No whitespace between tokens
-- Strings are JSON-escaped
-- Numbers use standard representation (`-0` normalised to `0`)
+- Strings use JSON escaping; non-ASCII characters remain unescaped and unpaired surrogates are escaped
+- Numbers use ECMAScript number formatting (`-0` normalised to `0`)
+- Integer values outside the JavaScript safe-integer range are rejected
 - Non-finite numbers (`NaN`, `Infinity`) throw an error
 - `null` and `undefined` serialise as `"null"`
 - Arrays and objects are recursively serialised

@@ -8,9 +8,10 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Notes
+### Fixed
 
-- No unreleased changes after v0.7.0 release packaging prep.
+- Aligned Python canonical serialization with TypeScript for Unicode, key ordering, and numeric formatting.
+- Rejected unsafe integers and normalized sparse TypeScript arrays so they produce valid, cross-language JSON.
 
 ## [0.7.0] - 2026-04-12
 

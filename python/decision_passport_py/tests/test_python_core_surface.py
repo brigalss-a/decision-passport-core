@@ -11,9 +11,24 @@ from decision_passport import (
     validate_bundle_schema,
     verify_basic_bundle,
 )
+from decision_passport.canonical import canonical_serialize
+from decision_passport.exceptions import CanonicalSerializationError
 
 
 class PythonCoreSurfaceTests(unittest.TestCase):
+    def test_canonical_serialization_matches_typescript_vectors(self) -> None:
+        self.assertEqual(canonical_serialize("café 😀"), '"café 😀"')
+        self.assertEqual(canonical_serialize("\ud800"), '"\\ud800"')
+        self.assertEqual(
+            canonical_serialize({"\ue000": 1, "\U00010000": 2}),
+            '{"\U00010000":2,"\ue000":1}',
+        )
+        self.assertEqual(canonical_serialize(1e-7), "1e-7")
+        self.assertEqual(canonical_serialize(1e-6), "0.000001")
+        self.assertEqual(canonical_serialize(9_007_199_254_740_991), "9007199254740991")
+        with self.assertRaisesRegex(CanonicalSerializationError, "Unsafe integer"):
+            canonical_serialize(9_007_199_254_740_992)
+
     def test_create_record_and_manifest(self) -> None:
         r0 = create_record(
             chain_id="py-ref-chain",

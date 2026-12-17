@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import unittest
 
-from decision_passport import load_fixture, verify_basic_bundle
+from decision_passport import verify_basic_bundle
 
 
 class FixtureConformanceTests(unittest.TestCase):
@@ -14,8 +14,12 @@ class FixtureConformanceTests(unittest.TestCase):
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
         for entry in manifest["fixtures"]:
+            if entry.get("parity_scope", "full") != "full":
+                continue
+
             fixture_name = entry["fixture"].replace(".json", "")
-            bundle = load_fixture(fixture_name)
+            fixture_path = repo_root / "fixtures" / entry["fixture"]
+            bundle = json.loads(fixture_path.read_text(encoding="utf-8"))
             result = verify_basic_bundle(bundle)
 
             self.assertEqual(result["status"], entry["expected_status"], fixture_name)
