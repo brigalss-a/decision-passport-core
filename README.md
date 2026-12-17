@@ -21,9 +21,11 @@ Can the result be verified offline without trusting the original system?
 
 ---
 
-## Current public line
+## Release status
 
-**v0.9.0 — Autonomous Action Receipt Profile**
+**Latest published GitHub release: v0.8.0.**
+
+The default branch contains the v0.9.0 Autonomous Action Receipt Profile development line. It is not yet a published GitHub release.
 
 Decision Passport Core now covers:
 
@@ -39,7 +41,8 @@ Decision Passport Core now covers:
 | Signal | Current status |
 | --- | --- |
 | Status | Public release track |
-| Current implementation line | v0.9.0 — Autonomous Action Receipt Profile |
+| Latest published release | v0.8.0 |
+| Default-branch development line | v0.9.0 — Autonomous Action Receipt Profile (unreleased) |
 | API stability | Pre-1.0, changes possible |
 | Verification scope | Hash-chain integrity, manifest checks, wrapper receipt verification, batch verification reports, autonomous action profile fixtures |
 | Security disclosure | See `SECURITY.md`, report privately via email |
@@ -54,14 +57,14 @@ Decision Passport Core now covers:
 | --- | --- | --- |
 | v0.7.0 | Released | Core-first semantics: DecisionTrail, RuntimeClaim, OutcomeBinding verifier-visible semantics |
 | v0.8.0 | Released | Tool Call Wrapper: wrap async tool/function executions into offline-verifiable receipts |
-| v0.8.1 | Released | Batch Verification + Audit Reports: verify receipt sets, classify failures, generate local reports |
-| v0.9.0 | Current | Autonomous Action Receipt Profile: safety-envelope and evidence-hash receipt profile for autonomous/physical-world actions |
+| v0.8.1 | Not published | Release notes are present; no corresponding published tag or GitHub release |
+| v0.9.0 | Unreleased development | Autonomous Action Receipt Profile: safety-envelope and evidence-hash receipt profile for autonomous/physical-world actions |
 
 ---
 
 ## v0.9.0 Implementation Truth Map
 
-This section is normative for what this repository can prove in the current public line.
+This section describes what the default-branch source implements; it does not imply that v0.9.0 has been released.
 
 | Surface | v0.9.0 status | Truth statement |
 | --- | --- | --- |
